@@ -4,12 +4,12 @@ on:
   pull_request:
     types: [ opened, synchronize, reopened ]
   push:
-    branches: [ master, develop ]
+    branches: [ 'bench/**', master, develop ]
 
 jobs:
   wrapper-validation:
     name: "Gradle Wrapper Validation"
-    runs-on: ubuntu-latest
+    runs-on: homer-pool
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -17,7 +17,7 @@ jobs:
 
   static-analysis:
     name: "Static Code Analysis"
-    runs-on: ubuntu-latest
+    runs-on: homer-pool
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -54,7 +54,7 @@ jobs:
   unit-test:
     name: "Unit Test: ${{ matrix.variant }}"
     needs: static-analysis
-    runs-on: ubuntu-latest
+    runs-on: homer-pool
     timeout-minutes: 45
     strategy:
       matrix:
@@ -105,7 +105,7 @@ jobs:
   emulator-test:
     name: "Emulator Test API ${{ matrix.version.api-level }} ${{ matrix.version.build-type }}"
     needs: static-analysis
-    runs-on: ubuntu-latest
+    runs-on: homer-pool
     timeout-minutes: 45
     strategy:
       matrix:
@@ -184,6 +184,6 @@ jobs:
       - wrapper-validation
       - emulator-test
       - unit-test
-    runs-on: ubuntu-latest
+    runs-on: homer-pool
     steps:
       - run: echo "All checks passed"
